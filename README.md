@@ -1,7 +1,9 @@
 # LeadHarvest — B2B Vending Machine Sales Lead Pipeline
 
+**Live Interactive Dashboard:** https://sai-vishwanath.github.io/leadharvest-vending-leads/  
+**Repository:** https://github.com/Sai-Vishwanath/leadharvest-vending-leads  
 **Chosen Scenario:** **Scenario B — Vending Machine Sales Lead Generation**  
-**Default City:** **Bengaluru** *(no specific city was assigned; Bengaluru was selected for its high density of accredited hospitals, colleges, IT parks, and student hubs — the CLI supports **any Indian city** via `--city <name>`)*  
+**Default City:** **Bengaluru** *(no specific city was assigned; Bengaluru was selected for its high density of accredited hospitals, colleges, IT parks, and student hubs — the CLI also supports preset metros and other Indian cities via `--city <name>`)*  
 **Track:** Software Developer / SaaS Intern Ready (reproducible Python CLI + unit tests + interactive web dashboard)
 
 ---
@@ -63,8 +65,8 @@ flowchart LR
 
 ```bash
 # 1. Clone and enter the repository
-git clone <your-repo-url>
-cd LeadHarvest
+git clone https://github.com/Sai-Vishwanath/leadharvest-vending-leads.git
+cd leadharvest-vending-leads
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
@@ -91,6 +93,11 @@ python run_pipeline.py --city Bengaluru --use-cache --verify-limit 25
 | `--skip-enrich` | Re-run cleaning, MX validation, scoring, verification, and exports from cached JSON |
 | `--no-dns` | Run completely offline without DNS MX lookups |
 | `--verify-limit 30` | Cap the number of cross-source verification entries (default `25`, requirement `≥ 10`) |
+
+### City Coverage & Known Trade-Offs
+- **7 preset metro cities (best dual-source coverage):** `Bengaluru`, `Hyderabad`, `Pune`, `Mumbai`, `Chennai`, `Jaipur`, and `Delhi` ship with curated bounding boxes **and** Wikidata Q-IDs, so discovery combines **OpenStreetMap Overpass API + Wikidata SPARQL** for stronger fallback resilience and website coverage. *(The committed snapshot is **Bengaluru**, and GitHub Pages serves this static snapshot — browsers cannot run Python scraping or DNS MX lookups without a backend.)*
+- **Other / smaller Indian cities (e.g., Udaipur, Noida):** Supported via dynamic Nominatim geocoding + Overpass API (`--city "Noida" --fresh`), **but** smaller Tier-2/Tier-3 cities often have sparser `website`/`phone` tags on OpenStreetMap and do not currently have preset Wikidata Q-IDs, so they may yield fewer enriched contacts and require more manual follow-up.
+- **Note on multi-city runs:** Running `--city <other>` writes to the default `data/` and `docs/` paths, so back up Bengaluru's outputs before running another city locally.
 
 ---
 
@@ -137,14 +144,16 @@ Defined in [leadharvest/config.py](leadharvest/config.py) and implemented in [le
 
 ## Interactive Web Dashboard (Bonus)
 
-Open [docs/index.html](docs/index.html) directly in any browser — no server or build step needed. Features:
-- Executive KPI cards (Total Leads, Colleges, Hospitals, High Priority, MX-Verified Emails, Avg Completeness)
-- Pure HTML/CSS segment, priority, and contact-coverage charts (works **100% offline**)
-- Instant search, segment filter, priority filter, sortable columns, and clickable detail drawer with full `Priority Reason` & provenance links
-- dedicated **Verification Log** tab
-- One-click **Export Filtered CSV** button
+**Live URL:** https://sai-vishwanath.github.io/leadharvest-vending-leads/ *(or open [docs/index.html](docs/index.html) directly from disk — zero server or build step needed).*
 
-*(To publish live on GitHub Pages: push this repo to GitHub → **Settings → Pages → Build and deployment: Deploy from a branch → `main` / `/docs`**.)*
+Features:
+- Compact anchored header with brand mark, **Light / Graphite Dark theme toggle** (`localStorage` persisted), and primary **Export CSV** action
+- High-contrast light surfaces and borders calibrated to stay legible across bright/vivid displays (`#e9eef3` canvas, `#ffffff` cards, `#c4cdd5` borders)
+- Flat summary bar + dual stacked distribution strips (**Segment mix** & **Priority tiers**) keeping the prospect table immediately above the fold
+- Instant search (**`/`** shortcut), segment/priority filters, **`MX verified`** / **`Has size`** quick chips, and **removable active filter pills**
+- Sortable columns, inline **Copy** buttons on `+91` phones & emails, and a **right-hand slide-over inspector drawer** with `↑`/`↓` (`J`/`K`) keyboard triage, scoring breakdown, and clickable provenance links
+- Dedicated **Verification Log** tab with severity-colored outcomes (`Match`, `Mismatch (Site Updated)`, `Verified (MX Live)`)
+- One-click UTF-8 BOM **Export CSV** (exports the currently filtered view)
 
 ---
 
