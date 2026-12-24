@@ -204,29 +204,43 @@ def export_dashboard_html(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LeadHarvest B2B vending machine sales lead dashboard for {city} — public, robots.txt-audited institutional prospects with DNS MX verification and transparent scoring." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 22V14h4v8zm5 0V10h4v12zm5 0v-6h4v6z' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <title>LeadHarvest — Vending Machine B2B Lead Dashboard ({city})</title>
   <style>
     :root {{
+      color-scheme: dark;
       --bg: #0f172a;
+      --bg-deep: #0b1120;
       --surface: #1e293b;
       --surface-2: #263348;
+      --th-bg: #162235;
       --border: #334155;
+      --border-control: #64748b;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --green: #22c55e;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --row-hover: rgba(56, 189, 248, 0.06);
+      --green: #4ade80;
       --green-bg: rgba(34, 197, 94, 0.14);
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
-      --slate: #94a3b8;
+      --red: #fca5a5;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --slate: #cbd5e1;
       --slate-bg: rgba(148, 163, 184, 0.14);
-      --indigo: #818cf8;
+      --indigo: #c7d2fe;
+      --chart-indigo: #818cf8;
+      --mx-bg: rgba(129, 140, 248, 0.18);
+      --bar-muted: #64748b;
+      --backdrop: rgba(2, 6, 23, 0.72);
     }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
     }}
@@ -240,7 +254,7 @@ def export_dashboard_html(
     .badge {{
       display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
       text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); color: var(--accent); margin-bottom: 8px;
+      background: var(--accent-bg); color: var(--accent); margin-bottom: 8px;
     }}
     h1 {{ margin: 0; font-size: 28px; letter-spacing: -0.02em; }}
     .subtitle {{ color: var(--muted); margin-top: 6px; font-size: 14px; }}
@@ -257,7 +271,7 @@ def export_dashboard_html(
     .kpi-val {{ font-size: 28px; font-weight: 700; margin-top: 6px; }}
     .kpi-sub {{ font-size: 12px; color: var(--muted); margin-top: 4px; }}
     .charts {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 16px; margin-bottom: 24px;
     }}
     .chart-title {{ font-size: 14px; font-weight: 600; margin: 0 0 14px; color: var(--text); }}
@@ -269,12 +283,26 @@ def export_dashboard_html(
       display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center;
     }}
     input, select, button {{
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-control);
       border-radius: 8px; padding: 9px 12px; font-size: 14px;
+    }}
+    :focus-visible {{ outline: 2px solid var(--accent); outline-offset: 2px; }}
+    .sr-only {{
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }}
+    .sort-btn {{
+      background: transparent; border: 0; padding: 0; color: inherit;
+      font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer;
+    }}
+    .sort-btn:hover {{ color: var(--text); }}
+    .row-btn {{
+      background: transparent; border: 0; padding: 0; color: inherit;
+      font: inherit; font-weight: 700; text-align: left; cursor: pointer;
     }}
     input {{ flex: 1 1 240px; }}
     button.primary {{
-      background: var(--accent); color: #0b1120; border-color: var(--accent);
+      background: var(--accent); color: var(--bg-deep); border-color: var(--accent);
       font-weight: 600; cursor: pointer;
     }}
     button.primary:hover {{ filter: brightness(1.08); }}
@@ -288,23 +316,26 @@ def export_dashboard_html(
     table {{ width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }}
     th, td {{ padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }}
     th {{
-      position: sticky; top: 0; background: #162235; color: var(--muted); font-size: 11px;
-      text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none;
+      position: sticky; top: 0; background: var(--th-bg); color: var(--muted); font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.04em; user-select: none;
     }}
-    th:hover {{ color: var(--text); }}
     tbody tr {{ transition: background 0.12s; }}
-    tbody tr:hover {{ background: rgba(56, 189, 248, 0.06); cursor: pointer; }}
+    tbody tr:hover {{ background: var(--row-hover); cursor: pointer; }}
     .pill {{
       display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
       white-space: nowrap;
     }}
     .pill-high {{ background: var(--green-bg); color: var(--green); }}
     .pill-medium {{ background: var(--amber-bg); color: var(--amber); }}
+    .pill-danger {{ background: var(--red-bg); color: var(--red); }}
     .pill-low {{ background: var(--slate-bg); color: var(--slate); }}
-    .pill-mx {{ background: rgba(129, 140, 248, 0.18); color: var(--indigo); font-weight: 600; }}
+    .pill-mx {{ background: var(--mx-bg); color: var(--indigo); font-weight: 600; }}
     .muted {{ color: var(--muted); }}
+    .table-hint {{ display: none; font-size: 12px; color: var(--muted); margin: 0 0 8px; }}
+    .empty-state {{ text-align: center; padding: 32px 16px; color: var(--muted); }}
+    .empty-state button {{ margin-top: 10px; cursor: pointer; }}
     .modal-backdrop {{
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      position: fixed; inset: 0; background: var(--backdrop);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
     }}
     .modal {{
@@ -313,11 +344,29 @@ def export_dashboard_html(
     }}
     .modal h2 {{ margin: 0 0 6px; font-size: 20px; }}
     .detail-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }}
-    .detail-item {{ background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }}
-    .detail-item label {{ display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }}
+    .detail-item {{
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; overflow-wrap: anywhere;
+    }}
+    .detail-item .detail-label {{ display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }}
     .footer-note {{
       margin-top: 26px; font-size: 12px; color: var(--muted); line-height: 1.6;
       border-top: 1px solid var(--border); padding-top: 14px;
+    }}
+    @media (max-width: 980px) {{
+      .table-hint {{ display: block; }}
+    }}
+    @media (max-width: 640px) {{
+      .wrap {{ padding: 18px 14px 48px; }}
+      .header-meta {{ text-align: left; }}
+      .detail-grid {{ grid-template-columns: 1fr; }}
+      input, select, button {{ min-height: 44px; }}
+    }}
+    @media (pointer: coarse) {{
+      input, select, button, .sort-btn {{ min-height: 44px; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .bar-fill, tbody tr {{ transition: none; }}
     }}
   </style>
 </head>
@@ -335,76 +384,85 @@ def export_dashboard_html(
       </div>
     </header>
 
-    <section class="kpis" id="kpis"></section>
-    <section class="charts">
-      <div class="card"><h3 class="chart-title">Leads by Segment</h3><div id="seg-chart"></div></div>
-      <div class="card"><h3 class="chart-title">Priority Distribution</h3><div id="pri-chart"></div></div>
-      <div class="card"><h3 class="chart-title">Contact & Verification Coverage</h3><div id="cov-chart"></div></div>
-    </section>
+    <main>
+      <section class="kpis" id="kpis" aria-label="Summary metrics"></section>
+      <section class="charts" aria-label="Dataset breakdowns">
+        <div class="card"><h2 class="chart-title">Leads by Segment</h2><div id="seg-chart"></div></div>
+        <div class="card"><h2 class="chart-title">Priority Distribution</h2><div id="pri-chart"></div></div>
+        <div class="card"><h2 class="chart-title">Contact & Verification Coverage</h2><div id="cov-chart"></div></div>
+      </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-leads" onclick="switchTab('leads')">Prospect Leads</button>
-      <button class="tab-btn" id="tab-ver" onclick="switchTab('ver')">Verification Log</button>
-    </div>
-
-    <div id="leads-view">
-      <div class="controls">
-        <input type="text" id="search" placeholder="Search institution, address, email, phone, or location..." />
-        <select id="filter-segment"><option value="">All Segments</option></select>
-        <select id="filter-priority">
-          <option value="">All Priorities</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
-        <button class="primary" onclick="exportFilteredCsv()">Export Filtered CSV</button>
-        <span class="muted" id="row-count"></span>
+      <div class="tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="tab-btn active" id="tab-leads" role="tab" aria-selected="true" aria-controls="leads-view" onclick="switchTab('leads')">Prospect Leads</button>
+        <button type="button" class="tab-btn" id="tab-ver" role="tab" aria-selected="false" aria-controls="ver-view" tabindex="-1" onclick="switchTab('ver')">Verification Log</button>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th onclick="sortBy('Institution Name')">Institution ↕</th>
-              <th onclick="sortBy('Segment')">Segment ↕</th>
-              <th onclick="sortBy('Priority Score')">Score / Priority ↕</th>
-              <th>Phone (+91)</th>
-              <th>Official Email</th>
-              <th>Approx. Size</th>
-              <th>Suggested Machine Location</th>
-              <th onclick="sortBy('Completeness (%)')">Complete ↕</th>
-            </tr>
-          </thead>
-          <tbody id="leads-body"></tbody>
-        </table>
-      </div>
-    </div>
 
-    <div id="ver-view" style="display:none">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Institution</th>
-              <th>Segment</th>
-              <th>Field</th>
-              <th>Primary Value</th>
-              <th>Secondary Source / Value</th>
-              <th>Outcome</th>
-            </tr>
-          </thead>
-          <tbody id="ver-body"></tbody>
-        </table>
+      <div id="leads-view" role="tabpanel" aria-labelledby="tab-leads">
+        <div class="controls">
+          <label class="sr-only" for="search">Search leads</label>
+          <input type="text" id="search" placeholder="Search institution, address, email, phone, or location..." />
+          <label class="sr-only" for="filter-segment">Filter by segment</label>
+          <select id="filter-segment"><option value="">All Segments</option></select>
+          <label class="sr-only" for="filter-priority">Filter by priority</label>
+          <select id="filter-priority">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button type="button" class="primary" onclick="exportFilteredCsv()">Export Filtered CSV</button>
+          <span class="muted" id="row-count" role="status" aria-live="polite"></span>
+        </div>
+        <p class="table-hint">Scroll horizontally to view all columns.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Prospect leads</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-sort="Institution Name" aria-sort="none"><button type="button" class="sort-btn" onclick="sortBy('Institution Name')">Institution ↕</button></th>
+                <th scope="col" data-sort="Segment" aria-sort="none"><button type="button" class="sort-btn" onclick="sortBy('Segment')">Segment ↕</button></th>
+                <th scope="col" data-sort="Priority Score" aria-sort="descending"><button type="button" class="sort-btn" onclick="sortBy('Priority Score')">Score / Priority ↕</button></th>
+                <th scope="col">Phone (+91)</th>
+                <th scope="col">Official Email</th>
+                <th scope="col">Approx. Size</th>
+                <th scope="col">Suggested Machine Location</th>
+                <th scope="col" data-sort="Completeness (%)" aria-sort="none"><button type="button" class="sort-btn" onclick="sortBy('Completeness (%)')">Complete ↕</button></th>
+              </tr>
+            </thead>
+            <tbody id="leads-body"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
 
-    <div class="footer-note">
+      <div id="ver-view" role="tabpanel" aria-labelledby="tab-ver" style="display:none">
+        <p class="table-hint">Scroll horizontally to view all columns.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Cross-source verification log</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Segment</th>
+                <th scope="col">Field</th>
+                <th scope="col">Primary Value</th>
+                <th scope="col">Secondary Source / Value</th>
+                <th scope="col">Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="ver-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-note">
       <strong>Compliance & Methodology:</strong> Collected exclusively from public sources (OpenStreetMap Overpass API, Wikidata, and official institution websites where allowed by <code>robots.txt</code>). Requests are rate-limited (1.5s/domain) and audited in <code>logs/robots_audit.csv</code>. Unknown fields are explicitly marked <em>"Not available"</em> — never guessed. Click any lead row to inspect full provenance and scoring breakdown.
-    </div>
+    </footer>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
-    <div class="modal" id="modal-content"></div>
+    <div class="modal" id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
   </div>
 
   <script id="lead-data" type="application/json">{data_json}</script>
@@ -415,6 +473,7 @@ def export_dashboard_html(
     let sortKey = "Priority Score";
     let sortDesc = true;
     let filteredLeads = [...leads];
+    let lastFocused = null;
 
     document.getElementById("city-name").textContent = DATA.city;
     document.getElementById("gen-at").textContent = DATA.generated_at;
@@ -422,6 +481,26 @@ def export_dashboard_html(
 
     function esc(s) {{
       return String(s ?? "").replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}}[c]));
+    }}
+
+    function safeUrl(u) {{
+      try {{
+        const p = new URL(u);
+        return p.protocol === "http:" || p.protocol === "https:" ? p.href : "";
+      }} catch {{
+        return "";
+      }}
+    }}
+
+    function sourceLabel(url, kind) {{
+      if (kind === "primary") {{
+        if (url.includes("wikidata.org")) return "Primary Source (Wikidata)";
+        if (url.includes("openstreetmap.org")) return "Primary Source (OSM)";
+        return "Primary Source";
+      }}
+      if (/\\.pdf(\\?|#|$)/i.test(url)) return "Reference PDF";
+      if (/contact/i.test(url)) return "Contact Page";
+      return "Secondary Page";
     }}
 
     function renderKPIs() {{
@@ -458,21 +537,22 @@ def export_dashboard_html(
     function renderCharts() {{
       const segMap = {{}};
       leads.forEach(r => segMap[r.Segment] = (segMap[r.Segment] || 0) + 1);
-      const segColors = ["#38bdf8", "#818cf8", "#22c55e", "#f59e0b"];
+      const segColors = ["var(--accent)", "var(--chart-indigo)", "var(--green)", "var(--amber)"];
       renderBars("seg-chart", Object.entries(segMap).sort((a,b) => b[1]-a[1]).map(([k,v], i) => [k, v, segColors[i % segColors.length]]), leads.length);
 
       const priRows = [
-        ["High Priority", leads.filter(r => r.Priority === "High").length, "#22c55e"],
-        ["Medium Priority", leads.filter(r => r.Priority === "Medium").length, "#f59e0b"],
-        ["Low Priority", leads.filter(r => r.Priority === "Low").length, "#64748b"],
+        ["High Priority", leads.filter(r => r.Priority === "High").length, "var(--green)"],
+        ["Medium Priority", leads.filter(r => r.Priority === "Medium").length, "var(--amber)"],
+        ["Low Priority", leads.filter(r => r.Priority === "Low").length, "var(--bar-muted)"],
       ];
       renderBars("pri-chart", priRows, leads.length);
 
+      const verifiedInsts = new Set(verifications.map(v => v["Institution Name"])).size;
       const covRows = [
-        ["+91 Phone Available", leads.filter(r => r.Phone !== "Not available").length, "#38bdf8"],
-        ["Official Email", leads.filter(r => r["Official Email"] !== "Not available").length, "#818cf8"],
-        ["Published Size", leads.filter(r => r["Approx. Size"] !== "Not available").length, "#22c55e"],
-        ["Cross-Source Verified", verifications.length, "#f59e0b"],
+        ["+91 Phone Available", leads.filter(r => r.Phone !== "Not available").length, "var(--accent)"],
+        ["Official Email", leads.filter(r => r["Official Email"] !== "Not available").length, "var(--chart-indigo)"],
+        ["Published Size", leads.filter(r => r["Approx. Size"] !== "Not available").length, "var(--green)"],
+        ["Cross-Source Verified", verifiedInsts, "var(--amber)"],
       ];
       renderBars("cov-chart", covRows, leads.length);
     }}
@@ -490,6 +570,22 @@ def export_dashboard_html(
     function priBadge(p, score) {{
       const cls = p === "High" ? "pill-high" : p === "Medium" ? "pill-medium" : "pill-low";
       return `<span class="pill ${{cls}}">${{esc(p)}} · ${{score}}</span>`;
+    }}
+
+    function emailBadge(status) {{
+      const s = status || "";
+      if (s.includes("MX Verified")) return `<div style="margin-top:3px"><span class="pill pill-mx">MX Verified</span></div>`;
+      if (s.includes("Invalid")) return `<div style="margin-top:3px"><span class="pill pill-danger">${{esc(s)}}</span></div>`;
+      if (s.includes("No MX")) return `<div style="margin-top:3px"><span class="pill pill-medium">No MX Record</span></div>`;
+      return "";
+    }}
+
+    function outcomeClass(outcome) {{
+      const o = outcome || "";
+      if (o.includes("Mismatch")) return "pill-medium";
+      if (o.includes("Invalid") || o.includes("Fail") || o.includes("Error")) return "pill-danger";
+      if (o.includes("Match") || o.includes("Verified")) return "pill-high";
+      return "pill-low";
     }}
 
     function applyFilters() {{
@@ -511,16 +607,23 @@ def export_dashboard_html(
         return sortDesc ? String(bv).localeCompare(String(av)) : String(av).localeCompare(String(bv));
       }});
 
+      document.querySelectorAll("th[data-sort]").forEach(th => {{
+        th.setAttribute("aria-sort", th.dataset.sort === sortKey ? (sortDesc ? "descending" : "ascending") : "none");
+      }});
       document.getElementById("row-count").textContent = `${{filteredLeads.length}} of ${{leads.length}} leads`;
+      if (!filteredLeads.length) {{
+        document.getElementById("leads-body").innerHTML = `<tr><td colspan="8" class="empty-state"><div>No leads match your current filters.</div><button type="button" onclick="clearFilters()">Clear filters</button></td></tr>`;
+        return;
+      }}
       document.getElementById("leads-body").innerHTML = filteredLeads.map((r, i) => `
-        <tr onclick="openLead(${{i}})">
-          <td><strong>${{esc(r["Institution Name"])}}</strong><div class="muted" style="font-size:11px;margin-top:2px">${{esc(r.Address)}}</div></td>
+        <tr onclick="openLead(${{i}}, this.querySelector('.row-btn'))">
+          <td><button type="button" class="row-btn" onclick="event.stopPropagation();openLead(${{i}}, this)">${{esc(r["Institution Name"])}}</button><div class="muted" style="font-size:11px;margin-top:2px">${{esc(r.Address)}}</div></td>
           <td>${{esc(r.Segment)}}</td>
           <td>${{priBadge(r.Priority, r["Priority Score"])}}</td>
           <td style="white-space:nowrap">${{esc(r.Phone)}}</td>
           <td>
             ${{esc(r["Official Email"])}}
-            ${{(r["Email Validation"] || "").includes("MX Verified") ? '<div style="margin-top:3px"><span class="pill pill-mx">MX Verified</span></div>' : ''}}
+            ${{emailBadge(r["Email Validation"])}}
           </td>
           <td>${{esc(r["Approx. Size"])}}</td>
           <td>${{esc(r["Suggested Machine Location"])}}</td>
@@ -529,15 +632,24 @@ def export_dashboard_html(
       `).join("");
     }}
 
+    function clearFilters() {{
+      document.getElementById("search").value = "";
+      document.getElementById("filter-segment").value = "";
+      document.getElementById("filter-priority").value = "";
+      applyFilters();
+      document.getElementById("search").focus();
+    }}
+
     function sortBy(key) {{
       if (sortKey === key) sortDesc = !sortDesc;
       else {{ sortKey = key; sortDesc = key === "Priority Score" || key === "Completeness (%)"; }}
       applyFilters();
     }}
 
-    function openLead(idx) {{
+    function openLead(idx, trigger) {{
       const r = filteredLeads[idx];
       if (!r) return;
+      lastFocused = trigger || document.activeElement;
       const fields = [
         ["Segment", r.Segment],
         ["Priority", `${{r.Priority}} (${{r["Priority Score"]}} / 100)`],
@@ -552,30 +664,34 @@ def export_dashboard_html(
       ];
       document.getElementById("modal-content").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-          <div><h2>${{esc(r["Institution Name"])}}</h2><div class="muted">${{esc(r.City)}} · Collected ${{esc(r["Date Collected"])}}</div></div>
-          <button onclick="document.getElementById('modal-backdrop').style.display='none'">Close</button>
+          <div><h2 id="modal-title">${{esc(r["Institution Name"])}}</h2><div class="muted">${{esc(r.City)}} · Collected ${{esc(r["Date Collected"])}}</div></div>
+          <button type="button" id="modal-close" onclick="closeModal()">Close</button>
         </div>
         <div class="detail-grid">
-          ${{fields.map(([l, v]) => `<div class="detail-item"><label>${{esc(l)}}</label><div>${{esc(v)}}</div></div>`).join("")}}
+          ${{fields.map(([l, v]) => `<div class="detail-item"><span class="detail-label">${{esc(l)}}</span><div>${{esc(v)}}</div></div>`).join("")}}
         </div>
         <div class="detail-item" style="margin-top:12px">
-          <label>Priority Score Reasoning</label>
+          <span class="detail-label">Priority Score Reasoning</span>
           <div>${{esc(r["Priority Reason"])}}</div>
         </div>
         <div class="detail-item" style="margin-top:12px">
-          <label>Provenance Links</label>
+          <span class="detail-label">Provenance Links</span>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px">
-            <a href="${{esc(r["Source URL"])}}" target="_blank" rel="noopener">Primary Source (OSM) ↗</a>
-            ${{r.Website && r.Website !== "Not available" ? `<a href="${{esc(r.Website)}}" target="_blank" rel="noopener">Official Website ↗</a>` : ""}}
-            ${{r["Secondary Source URL"] && r["Secondary Source URL"] !== "Not available" && r["Secondary Source URL"] !== r.Website ? `<a href="${{esc(r["Secondary Source URL"])}}" target="_blank" rel="noopener">Contact Page ↗</a>` : ""}}
+            ${{safeUrl(r["Source URL"]) ? `<a href="${{esc(safeUrl(r["Source URL"]))}}" target="_blank" rel="noopener">${{esc(sourceLabel(r["Source URL"], "primary"))}} ↗</a>` : ""}}
+            ${{r.Website && r.Website !== "Not available" && safeUrl(r.Website) ? `<a href="${{esc(safeUrl(r.Website))}}" target="_blank" rel="noopener">Official Website ↗</a>` : ""}}
+            ${{r["Secondary Source URL"] && r["Secondary Source URL"] !== "Not available" && r["Secondary Source URL"] !== r.Website && safeUrl(r["Secondary Source URL"]) ? `<a href="${{esc(safeUrl(r["Secondary Source URL"]))}}" target="_blank" rel="noopener">${{esc(sourceLabel(r["Secondary Source URL"], "secondary"))}} ↗</a>` : ""}}
           </div>
         </div>
       `;
       document.getElementById("modal-backdrop").style.display = "flex";
+      document.getElementById("modal-close").focus();
     }}
 
     function closeModal(e) {{
-      if (e.target.id === "modal-backdrop") e.target.style.display = "none";
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("modal-backdrop").style.display = "none";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      lastFocused = null;
     }}
 
     function renderVerification() {{
@@ -587,16 +703,23 @@ def export_dashboard_html(
           <td>${{esc(v["Field Checked"])}}</td>
           <td>${{esc(v["Primary Value"])}}</td>
           <td><div>${{esc(v["Secondary Value"])}}</div><div class="muted" style="font-size:11px">${{esc(v["Secondary Source"])}}</div></td>
-          <td><span class="pill pill-high">${{esc(v.Outcome)}}</span></td>
+          <td><span class="pill ${{outcomeClass(v.Outcome)}}">${{esc(v.Outcome)}}</span></td>
         </tr>
       `).join("");
     }}
 
     function switchTab(tab) {{
-      document.getElementById("leads-view").style.display = tab === "leads" ? "block" : "none";
-      document.getElementById("ver-view").style.display = tab === "ver" ? "block" : "none";
-      document.getElementById("tab-leads").classList.toggle("active", tab === "leads");
-      document.getElementById("tab-ver").classList.toggle("active", tab === "ver");
+      const isLeads = tab === "leads";
+      document.getElementById("leads-view").style.display = isLeads ? "block" : "none";
+      document.getElementById("ver-view").style.display = isLeads ? "none" : "block";
+      const tabLeads = document.getElementById("tab-leads");
+      const tabVer = document.getElementById("tab-ver");
+      tabLeads.classList.toggle("active", isLeads);
+      tabVer.classList.toggle("active", !isLeads);
+      tabLeads.setAttribute("aria-selected", String(isLeads));
+      tabVer.setAttribute("aria-selected", String(!isLeads));
+      tabLeads.tabIndex = isLeads ? 0 : -1;
+      tabVer.tabIndex = isLeads ? -1 : 0;
     }}
 
     function exportFilteredCsv() {{
@@ -605,7 +728,7 @@ def export_dashboard_html(
       const csv = [cols.join(",")].concat(
         filteredLeads.map(r => cols.map(c => `"${{String(r[c] ?? "").replace(/"/g, '""')}}"`).join(","))
       ).join("\\n");
-      const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
+      const blob = new Blob(["\\uFEFF" + csv], {{ type: "text/csv;charset=utf-8;" }});
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = `leadharvest_${{DATA.city.toLowerCase()}}_filtered.csv`;
@@ -615,6 +738,24 @@ def export_dashboard_html(
     document.getElementById("search").addEventListener("input", applyFilters);
     document.getElementById("filter-segment").addEventListener("change", applyFilters);
     document.getElementById("filter-priority").addEventListener("change", applyFilters);
+    document.querySelector('[role="tablist"]').addEventListener("keydown", e => {{
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const next = e.target.id === "tab-leads" ? "ver" : "leads";
+      switchTab(next);
+      document.getElementById(next === "leads" ? "tab-leads" : "tab-ver").focus();
+    }});
+    document.addEventListener("keydown", e => {{
+      const backdrop = document.getElementById("modal-backdrop");
+      if (backdrop.style.display !== "flex") return;
+      if (e.key === "Escape") {{ closeModal(); return; }}
+      if (e.key !== "Tab") return;
+      const focusables = [...document.getElementById("modal-content").querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])")];
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {{ e.preventDefault(); last.focus(); }}
+      else if (!e.shiftKey && document.activeElement === last) {{ e.preventDefault(); first.focus(); }}
+    }});
 
     renderKPIs();
     renderCharts();

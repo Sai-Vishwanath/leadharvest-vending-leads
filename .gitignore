@@ -19,6 +19,9 @@ Thumbs.db
 .env
 *.local.json
 
-# IDE
+# IDE & local AI tooling
 .vscode/
 .idea/
+.gemini/
+.impeccable/
+PRODUCT.md
