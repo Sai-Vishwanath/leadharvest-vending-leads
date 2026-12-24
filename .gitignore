@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Local HTTP cache & temp files
+cache/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Secrets / local config
+.env
+*.local.json
+
+# IDE
+.vscode/
+.idea/

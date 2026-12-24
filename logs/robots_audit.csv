@@ -1,0 +1,158 @@
+timestamp,origin,robots_url,target_url,allowed,note
+2026-12-24T06:36:23Z,http://www.bit-bangalore.org,http://www.bit-bangalore.org/robots.txt,http://www.bit-bangalore.org,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:23Z,https://www.cmrit.ac.in,https://www.cmrit.ac.in/robots.txt,https://www.cmrit.ac.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:24Z,https://www.cmrit.ac.in,https://www.cmrit.ac.in/robots.txt,https://www.cmrit.ac.in/campus/social-outreach-activities,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:25Z,https://www.cmrit.ac.in,https://www.cmrit.ac.in/robots.txt,https://www.cmrit.ac.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:27Z,https://www.cmrit.ac.in,https://www.cmrit.ac.in/robots.txt,https://www.cmrit.ac.in/reach-us-cmrit,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:29Z,http://www.rajivgandhicollegeoflaw.in,http://www.rajivgandhicollegeoflaw.in/robots.txt,http://www.rajivgandhicollegeoflaw.in/home.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:29Z,http://www.rajivgandhicollegeoflaw.in,http://www.rajivgandhicollegeoflaw.in/robots.txt,http://www.rajivgandhicollegeoflaw.in/contact-us.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:30Z,http://www.rajivgandhicollegeoflaw.in,http://www.rajivgandhicollegeoflaw.in/robots.txt,http://www.rajivgandhicollegeoflaw.in/admin/login.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:32Z,http://www.rajivgandhicollegeoflaw.in,http://www.rajivgandhicollegeoflaw.in/robots.txt,http://www.rajivgandhicollegeoflaw.in/about-us.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:34Z,https://vims.ac.in,https://vims.ac.in/robots.txt,https://vims.ac.in/education/,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:35Z,https://vims.ac.in,https://vims.ac.in/robots.txt,https://vims.ac.in/education/contact-us,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:37Z,https://vims.ac.in,https://vims.ac.in/robots.txt,https://vims.ac.in/education/hospital-administration,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:38Z,https://vims.ac.in,https://vims.ac.in/robots.txt,https://vims.ac.in/education/about-us,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:36:41Z,https://www.saiacs.org,https://www.saiacs.org/robots.txt,https://www.saiacs.org/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:42Z,https://saiacs.org,https://saiacs.org/robots.txt,https://saiacs.org/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:44Z,https://saiacs.org,https://saiacs.org/robots.txt,https://saiacs.org/about-saiacs,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:45Z,https://saiacs.org,https://saiacs.org/robots.txt,https://saiacs.org/main-campus,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:48Z,https://presidencycollege.ac.in,https://presidencycollege.ac.in/robots.txt,https://presidencycollege.ac.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:48Z,https://www.presidencycollege.ac.in,https://www.presidencycollege.ac.in/robots.txt,https://www.presidencycollege.ac.in/about/leadership,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:48Z,https://www.presidencycollege.ac.in,https://www.presidencycollege.ac.in/robots.txt,https://www.presidencycollege.ac.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:36:50Z,https://www.presidencycollege.ac.in,https://www.presidencycollege.ac.in/robots.txt,https://www.presidencycollege.ac.in/postgraduate-programmes,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:02Z,http://iiamr.co.in,http://iiamr.co.in/robots.txt,http://iiamr.co.in,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:37:20Z,https://www.isibang.ac.in,https://www.isibang.ac.in/robots.txt,https://www.isibang.ac.in,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:20Z,https://www.isibang.ac.in,https://www.isibang.ac.in/robots.txt,https://www.isibang.ac.in/~outreach,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:22Z,http://www.isibang.ac.in,http://www.isibang.ac.in/robots.txt,http://www.isibang.ac.in/contact.htm,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:23Z,http://www.isibang.ac.in,http://www.isibang.ac.in/robots.txt,http://www.isibang.ac.in/howtoreach.htm,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:31Z,https://www.sampratishta.org,https://www.sampratishta.org/robots.txt,https://www.sampratishta.org/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:33Z,https://sampratishta.org,https://sampratishta.org/robots.txt,https://sampratishta.org/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:35Z,https://sampratishta.org,https://sampratishta.org/robots.txt,https://sampratishta.org/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:37Z,https://iwst.icfre.gov.in,https://iwst.icfre.gov.in/robots.txt,https://iwst.icfre.gov.in/,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:38Z,https://iwst.icfre.gov.in,https://iwst.icfre.gov.in/robots.txt,https://iwst.icfre.gov.in/contactadministration.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:39Z,https://iwst.icfre.gov.in,https://iwst.icfre.gov.in/robots.txt,https://iwst.icfre.gov.in/contactus.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:41Z,https://iwst.icfre.gov.in,https://iwst.icfre.gov.in/robots.txt,https://iwst.icfre.gov.in/contactresearch.html,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:37:43Z,https://www.indianacademy.edu.in,https://www.indianacademy.edu.in/robots.txt,https://www.indianacademy.edu.in,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:46Z,https://indianacademy.edu.in,https://indianacademy.edu.in/robots.txt,https://indianacademy.edu.in/about-iagi,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:47Z,https://indianacademy.edu.in,https://indianacademy.edu.in/robots.txt,https://indianacademy.edu.in/campus-life-student-affairs,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:48Z,https://indianacademy.edu.in,https://indianacademy.edu.in/robots.txt,https://indianacademy.edu.in/industrial-partnerships-internships-placement,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:51Z,http://www.citech.in,http://www.citech.in/robots.txt,http://www.citech.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:56Z,https://www.knsit.com,https://www.knsit.com/robots.txt,https://www.knsit.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:37:58Z,https://knsit.com,https://knsit.com/robots.txt,https://knsit.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:01Z,https://knsit.com,https://knsit.com/robots.txt,https://knsit.com/admission-contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:03Z,https://knsit.com,https://knsit.com/robots.txt,https://knsit.com/leadership,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:09Z,https://srushtidegreecollege.com,https://srushtidegreecollege.com/robots.txt,https://srushtidegreecollege.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:11Z,https://srushtidegreecollege.com,https://srushtidegreecollege.com/robots.txt,https://srushtidegreecollege.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:12Z,https://srushtidegreecollege.com,https://srushtidegreecollege.com/robots.txt,https://srushtidegreecollege.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:14Z,https://srushtidegreecollege.com,https://srushtidegreecollege.com/robots.txt,https://srushtidegreecollege.com/campus-life,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:17Z,https://www.set.edu.in,https://www.set.edu.in/robots.txt,https://www.set.edu.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:17Z,https://www.set.edu.in,https://www.set.edu.in/robots.txt,https://www.set.edu.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:19Z,https://www.set.edu.in,https://www.set.edu.in/robots.txt,https://www.set.edu.in/administration,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:20Z,https://www.set.edu.in,https://www.set.edu.in/robots.txt,https://www.set.edu.in/state-of-art-facilities,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:22Z,https://pesit.pes.edu,https://pesit.pes.edu/robots.txt,https://pesit.pes.edu/,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:38:27Z,https://www.jaincollege.ac.in,https://www.jaincollege.ac.in/robots.txt,https://www.jaincollege.ac.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:27Z,https://www.jaincollege.ac.in,https://www.jaincollege.ac.in/robots.txt,https://www.jaincollege.ac.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:29Z,https://www.jaincollege.ac.in,https://www.jaincollege.ac.in/robots.txt,https://www.jaincollege.ac.in/vasaviroad/bachelor-of-business-administration,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:30Z,https://www.jaincollege.ac.in,https://www.jaincollege.ac.in/robots.txt,https://www.jaincollege.ac.in/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:32Z,https://www.nls.ac.in,https://www.nls.ac.in/robots.txt,https://www.nls.ac.in/,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:33Z,https://www.nls.ac.in,https://www.nls.ac.in/robots.txt,https://www.nls.ac.in/campus/reach-nlsiu,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:34Z,https://www.nls.ac.in,https://www.nls.ac.in/robots.txt,https://www.nls.ac.in/contact-us,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:36Z,https://www.nls.ac.in,https://www.nls.ac.in/robots.txt,https://www.nls.ac.in/about/about-nlsiu,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:38Z,https://lavonne.in,https://lavonne.in/robots.txt,https://lavonne.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:38Z,https://lavonne.in,https://lavonne.in/robots.txt,https://lavonne.in/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:39Z,https://lavonne.in,https://lavonne.in/robots.txt,https://lavonne.in/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:44Z,http://fullinfawscollege.blogspot.in,http://fullinfawscollege.blogspot.in/robots.txt,http://fullinfawscollege.blogspot.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:45Z,http://fullinfawscollege.blogspot.com,http://fullinfawscollege.blogspot.com/robots.txt,http://fullinfawscollege.blogspot.com/2010/04/facilities.html,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:46Z,https://srgcds.ac.in,https://srgcds.ac.in/robots.txt,https://srgcds.ac.in,True,Soft-404 HTML returned for robots.txt; default allow
+2026-12-24T06:38:49Z,https://ivri.nic.in,https://ivri.nic.in/robots.txt,https://ivri.nic.in,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:49Z,https://ivri.nic.in,https://ivri.nic.in/robots.txt,https://ivri.nic.in/About/contacts.aspx,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:52Z,https://ivri.nic.in,https://ivri.nic.in/robots.txt,https://ivri.nic.in/about/admin.aspx,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:53Z,https://ivri.nic.in,https://ivri.nic.in/robots.txt,https://ivri.nic.in/research/ContactUs.aspx,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:38:54Z,https://www.iimb.ac.in,https://www.iimb.ac.in/robots.txt,https://www.iimb.ac.in/,False,robots.txt HTTP 403; crawl skipped conservatively
+2026-12-24T06:38:55Z,https://www.sjcc.edu.in,https://www.sjcc.edu.in/robots.txt,https://www.sjcc.edu.in/,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:56Z,https://www.sjcc.edu.in,https://www.sjcc.edu.in/robots.txt,https://www.sjcc.edu.in/bembala_outreach.php,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:57Z,https://www.sjcc.edu.in,https://www.sjcc.edu.in/robots.txt,https://www.sjcc.edu.in/bba_Regular.php,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:38:58Z,https://www.sjcc.edu.in,https://www.sjcc.edu.in/robots.txt,https://www.sjcc.edu.in/staffdirectory_tqm.php,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:39:01Z,https://www.embassyofficeparks.com,https://www.embassyofficeparks.com/robots.txt,https://www.embassyofficeparks.com/portfolio/embassy-techvillage/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:02Z,https://www.embassyofficeparks.com,https://www.embassyofficeparks.com/robots.txt,https://www.embassyofficeparks.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:03Z,https://www.embassyofficeparks.com,https://www.embassyofficeparks.com/robots.txt,https://www.embassyofficeparks.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:06Z,https://www.bnmit.org,https://www.bnmit.org/robots.txt,https://www.bnmit.org/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:07Z,https://www.bnmit.org,https://www.bnmit.org/robots.txt,https://www.bnmit.org/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:08Z,https://www.bnmit.org,https://www.bnmit.org/robots.txt,https://www.bnmit.org/admission,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:10Z,https://www.bnmit.org,https://www.bnmit.org/robots.txt,https://www.bnmit.org/admission-contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:12Z,https://rxdx.in,https://rxdx.in/robots.txt,https://rxdx.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:15Z,https://rxdx.in,https://rxdx.in/robots.txt,https://rxdx.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:19Z,https://rxdx.in,https://rxdx.in/robots.txt,https://rxdx.in/leadership,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:22Z,https://rxdx.in,https://rxdx.in/robots.txt,https://rxdx.in/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:26Z,http://www.chordroadhospitalent.com,http://www.chordroadhospitalent.com/robots.txt,http://www.chordroadhospitalent.com/,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:39:31Z,http://www.pristinehospitals.com,http://www.pristinehospitals.com/robots.txt,http://www.pristinehospitals.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:32Z,https://www.pristinehospitals.com,https://www.pristinehospitals.com/robots.txt,https://www.pristinehospitals.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:34Z,https://www.pristinehospitals.com,https://www.pristinehospitals.com/robots.txt,https://www.pristinehospitals.com/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:36Z,https://www.pristinehospitals.com,https://www.pristinehospitals.com/robots.txt,https://www.pristinehospitals.com/facilities,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:37Z,https://ayurvaid.com,https://ayurvaid.com/robots.txt,https://ayurvaid.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:38Z,https://ayurvaid.com,https://ayurvaid.com/robots.txt,https://ayurvaid.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:41Z,https://ayurvaid.com,https://ayurvaid.com/robots.txt,https://ayurvaid.com/community-outreach,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:44Z,https://ayurvaid.com,https://ayurvaid.com/robots.txt,https://ayurvaid.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:39:47Z,http://www.apolloclinicbangalore.com,http://www.apolloclinicbangalore.com/robots.txt,http://www.apolloclinicbangalore.com/,True,No robots.txt (HTTP 404); default allow
+2026-12-24T06:39:57Z,http://dpal.kar.nic.in,http://dpal.kar.nic.in/robots.txt,http://dpal.kar.nic.in/Kanunu%20padakosha%20PDF%20Files/Recognised%20Hospitals.pdf,True,robots.txt unreachable (ConnectTimeout); default allow
+2026-12-24T06:41:13Z,https://www.iimb.ac.in,https://www.iimb.ac.in/robots.txt,https://www.iimb.ac.in/,False,robots.txt HTTP 403; crawl skipped conservatively
+2026-12-24T06:41:24Z,https://bgsgleneaglesglobalhospitalbengaluru.com,https://bgsgleneaglesglobalhospitalbengaluru.com/robots.txt,https://bgsgleneaglesglobalhospitalbengaluru.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:25Z,https://bgsgleneaglesglobalhospitalbengaluru.com,https://bgsgleneaglesglobalhospitalbengaluru.com/robots.txt,https://bgsgleneaglesglobalhospitalbengaluru.com/super-speciality-hospital-in-bangalore/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:26Z,https://www.ananyahospital.org,https://www.ananyahospital.org/robots.txt,https://www.ananyahospital.org/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:27Z,https://www.ananyahospital.org,https://www.ananyahospital.org/robots.txt,https://www.ananyahospital.org/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:29Z,https://www.apollocradle.com,https://www.apollocradle.com/robots.txt,https://www.apollocradle.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:33Z,https://www.apollocradle.com,https://www.apollocradle.com/robots.txt,https://www.apollocradle.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:35Z,https://www.apollocradle.com,https://www.apollocradle.com/robots.txt,https://www.apollocradle.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:38Z,https://www.apollocradle.com,https://www.apollocradle.com/robots.txt,https://www.apollocradle.com/about-us/management,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:43Z,https://apexmultispecialtyclinic.com,https://apexmultispecialtyclinic.com/robots.txt,https://apexmultispecialtyclinic.com,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:43Z,https://apexmultispecialtyclinic.com,https://apexmultispecialtyclinic.com/robots.txt,https://apexmultispecialtyclinic.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:45Z,https://apexmultispecialtyclinic.com,https://apexmultispecialtyclinic.com/robots.txt,https://apexmultispecialtyclinic.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:47Z,https://www.adhventhahospital.com,https://www.adhventhahospital.com/robots.txt,https://www.adhventhahospital.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:47Z,https://www.adhventhahospital.com,https://www.adhventhahospital.com/robots.txt,https://www.adhventhahospital.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:48Z,https://www.adhventhahospital.com,https://www.adhventhahospital.com/robots.txt,https://www.adhventhahospital.com/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:50Z,https://www.adhventhahospital.com,https://www.adhventhahospital.com/robots.txt,https://www.adhventhahospital.com/interventional-radiology/conditions/varicose-veins,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:52Z,https://fortisbangalore.com,https://fortisbangalore.com/robots.txt,https://fortisbangalore.com,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:41:57Z,https://www.healingearth.co.in,https://www.healingearth.co.in/robots.txt,https://www.healingearth.co.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:57Z,https://healingearth.co.in,https://healingearth.co.in/robots.txt,https://healingearth.co.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:41:58Z,https://healingearth.co.in,https://healingearth.co.in/robots.txt,https://healingearth.co.in/acne-pimples,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:42:00Z,https://healingearth.co.in,https://healingearth.co.in/robots.txt,https://healingearth.co.in/about-ayurveda,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:42:02Z,https://drbhargavireddyhospital.com,https://drbhargavireddyhospital.com/robots.txt,https://drbhargavireddyhospital.com,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:42:06Z,https://diavista.co.in,https://diavista.co.in/robots.txt,https://diavista.co.in,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:42:20Z,https://wfd.sssihms.org.in,https://wfd.sssihms.org.in/robots.txt,https://wfd.sssihms.org.in/,True,robots.txt unreachable (ConnectTimeout); default allow
+2026-12-24T06:43:07Z,https://vedamayurveda.co.in,https://vedamayurveda.co.in/robots.txt,https://vedamayurveda.co.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:08Z,https://vedamayurveda.co.in,https://vedamayurveda.co.in/robots.txt,https://vedamayurveda.co.in/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:10Z,https://vedamayurveda.co.in,https://vedamayurveda.co.in/robots.txt,https://vedamayurveda.co.in/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:12Z,https://globalhospitalsindia.com,https://globalhospitalsindia.com/robots.txt,https://globalhospitalsindia.com,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:14Z,https://aaxishospitals.com,https://aaxishospitals.com/robots.txt,https://aaxishospitals.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:15Z,https://aaxishospitals.com,https://aaxishospitals.com/robots.txt,https://aaxishospitals.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:17Z,https://aaxishospitals.com,https://aaxishospitals.com/robots.txt,https://aaxishospitals.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:22Z,https://kevaayurveda.com,https://kevaayurveda.com/robots.txt,https://kevaayurveda.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:24Z,https://www.kevaayurveda.com,https://www.kevaayurveda.com/robots.txt,https://www.kevaayurveda.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:25Z,https://www.kevaayurveda.com,https://www.kevaayurveda.com/robots.txt,https://www.kevaayurveda.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:30Z,https://www.bosch-india-software.com,https://www.bosch-india-software.com/robots.txt,https://www.bosch-india-software.com,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:31Z,https://www.bosch-softwaretechnologies.com,https://www.bosch-softwaretechnologies.com/robots.txt,https://www.bosch-softwaretechnologies.com/en/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:32Z,https://www.bosch-softwaretechnologies.com,https://www.bosch-softwaretechnologies.com/robots.txt,https://www.bosch-softwaretechnologies.com/en/locations,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:33Z,https://www.bosch-softwaretechnologies.com,https://www.bosch-softwaretechnologies.com/robots.txt,https://www.bosch-softwaretechnologies.com/en/our-company/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:36Z,http://sunsofttechnology.com,http://sunsofttechnology.com/robots.txt,http://sunsofttechnology.com,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:37Z,https://www.sunsofttechnology.com,https://www.sunsofttechnology.com/robots.txt,https://www.sunsofttechnology.com/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:37Z,https://www.sunsofttechnology.com,https://www.sunsofttechnology.com/robots.txt,https://www.sunsofttechnology.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:39Z,https://www.muniverset.com,https://www.muniverset.com/robots.txt,https://www.muniverset.com,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:43:44Z,https://www.microland.com,https://www.microland.com/robots.txt,https://www.microland.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:44Z,https://www.microland.com,https://www.microland.com/robots.txt,https://www.microland.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:45Z,https://www.microland.com,https://www.microland.com/robots.txt,https://www.microland.com/our-leaders,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:47Z,https://www.microland.com,https://www.microland.com/robots.txt,https://www.microland.com/about,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:50Z,https://infycons.com,https://infycons.com/robots.txt,https://infycons.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:52Z,https://infycons.com,https://infycons.com/robots.txt,https://infycons.com/contact,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:54Z,https://infycons.com,https://infycons.com/robots.txt,https://infycons.com/about-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:56Z,https://infycons.com,https://infycons.com/robots.txt,https://infycons.com/what-is-surveying-and-mapping,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:59Z,http://trip38.com,http://trip38.com/robots.txt,http://trip38.com,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:43:59Z,https://www.loculhostels.com,https://www.loculhostels.com/robots.txt,https://www.loculhostels.com/,True,robots.txt unreachable (ConnectionError); default allow
+2026-12-24T06:44:05Z,https://questforsuccess.in,https://questforsuccess.in/robots.txt,https://questforsuccess.in/,False,robots.txt HTTP 403; crawl skipped conservatively
+2026-12-24T06:44:06Z,https://aakash.ac.in,https://aakash.ac.in/robots.txt,https://aakash.ac.in/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:07Z,https://www.aakash.ac.in,https://www.aakash.ac.in/robots.txt,https://www.aakash.ac.in/contact-us,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:10Z,https://www.aakash.ac.in,https://www.aakash.ac.in/robots.txt,https://www.aakash.ac.in/aakash-at-a-glance,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:13Z,http://www.dracs.in,http://www.dracs.in/robots.txt,http://www.dracs.in/,True,Soft-404 HTML returned for robots.txt; default allow
+2026-12-24T06:44:14Z,https://www.insightsonindia.com,https://www.insightsonindia.com/robots.txt,https://www.insightsonindia.com/,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:15Z,https://www.insightsonindia.com,https://www.insightsonindia.com/robots.txt,https://www.insightsonindia.com/daily-answer-writing-challenge-public-administration,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:17Z,https://www.insightsonindia.com,https://www.insightsonindia.com/robots.txt,https://www.insightsonindia.com/about-insights-ias,True,Parsed robots.txt (HTTP 200)
+2026-12-24T06:44:18Z,https://www.insightsonindia.com,https://www.insightsonindia.com/robots.txt,https://www.insightsonindia.com/common-myths-about-the-exam,True,Parsed robots.txt (HTTP 200)
