@@ -1121,7 +1121,7 @@ def export_dashboard_html(
       right: 0;
       bottom: 0;
       z-index: 50;
-      width: min(460px, 100vw);
+      width: min(460px, 100%);
       background: var(--surface);
       box-shadow: var(--shadow-drawer);
       display: flex;
@@ -2079,7 +2079,7 @@ def export_dashboard_html(
         if (!["INPUT", "SELECT", "TEXTAREA"].includes(tag) && !drawer.classList.contains("open")) {{
           e.preventDefault();
           switchTab("leads");
-          document.getElementById("search").focus();
+          setTimeout(() => document.getElementById("search").focus(), 0);
           return;
         }}
       }}
